@@ -1,0 +1,68 @@
+{
+  "host": "0.0.0.0",
+  "port": 8083,
+  "open_browser": true,
+  "data_dir": "data",
+  "disabled_plugins": [],
+  "allowed_hosts": [
+    "youtube.com",
+    "youtu.be",
+    "youtube-nocookie.com",
+    "instagram.com",
+    "instagr.am",
+    "tiktok.com",
+    "twitter.com",
+    "x.com",
+    "facebook.com",
+    "fb.watch",
+    "reddit.com",
+    "redd.it",
+    "soundcloud.com",
+    "vimeo.com",
+    "dailymotion.com",
+    "dai.ly",
+    "twitch.tv",
+    "pinterest.com",
+    "pin.it",
+    "aparat.com"
+  ],
+  "max_parallel_downloads": 2,
+  "max_file_mb": 4096,
+  "max_user_gb": 10,
+  "threads": 16,
+  "cookies_from_browser": "firefox",
+  "remote_components": [
+    "ejs:github"
+  ],
+  "retention_days": 10,
+  "unlimited_users": [],
+  "links": {
+    "support": {
+      "title": "حمایت مالی",
+      "url": "https://reymit.ir/windroida"
+    },
+    "social": [
+      {
+        "key": "youtube",
+        "title": "یوتوب",
+        "url": "https://www.youtube.com/@windroida",
+        "handle": "@windroida"
+      },
+      {
+        "key": "instagram",
+        "title": "اینستاگرام",
+        "url": "https://www.instagram.com/windroida",
+        "handle": "@windroida"
+      },
+      {
+        "key": "telegram",
+        "title": "تلگرام",
+        "url": "https://t.me/windroida",
+        "handle": "@windroida"
+      }
+    ]
+  },
+  "max_playlist_items": 50,
+  "max_playlist_items_unlimited": 300,
+  "max_queue_per_user": 20
+}

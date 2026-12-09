@@ -1,0 +1,5 @@
+flask
+waitress
+yt-dlp[default,curl-cffi]
+imageio-ffmpeg
+deno

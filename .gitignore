@@ -1,0 +1,20 @@
+# runtime data - never commit
+data/
+private/
+ffmpeg_bin/
+cookies.txt
+*_cookies.txt
+.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

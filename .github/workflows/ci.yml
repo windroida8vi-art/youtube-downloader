@@ -1,0 +1,27 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r requirements.txt
+      - run: python -m compileall -q .
+      - name: App starts, default admin logs in, pages render
+        run: |
+          python - <<'PY'
+          import os
+          os.environ["HS_OPEN_BROWSER"] = "0"
+          import app as A
+          cfg = A.load_config(); cfg["open_browser"] = False
+          a = A.create_app(cfg); a.store.ensure_admin()
+          c = a.test_client()
+          assert c.get("/api/health").status_code == 200
+          assert c.post("/login", data={"username": "admin", "password": "admin"}).status_code == 302
+          for u in ("/", "/youtube/", "/player/", "/help", "/admin", "/admin/system", "/manifest.webmanifest"):
+              assert c.get(u).status_code == 200, u
+          print("ok")
+          PY

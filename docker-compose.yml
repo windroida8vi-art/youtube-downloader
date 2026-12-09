@@ -1,0 +1,36 @@
+# Isolated run: the server lives inside a locked-down container.
+# It can see ONLY ./data and ./private from this folder - nothing else on your Windows PC.
+services:
+  app:
+    build:
+      context: .
+      args:
+        YTDLP_STAMP: "${YTDLP_STAMP:-0}"   # start.bat changes it daily, so yt-dlp is re-installed (fresh) once a day
+    image: home-server:latest
+    container_name: home-server
+    restart: unless-stopped
+    ports:
+      - "8083:8083"            # whole home network. Use "127.0.0.1:8083:8083" for this PC only
+    environment:
+      HS_HOST: "0.0.0.0"       # inside the container only
+      HS_PORT: "8083"
+      HS_OPEN_BROWSER: "0"
+    volumes:
+      - ./data:/app/data       # downloads (one folder per user)
+      - ./private:/app/private # users database, secret key, cookies.txt, log
+      - ytcache:/home/app/.cache
+      # Firefox cookies inside Docker: remove the # on the next line and put YOUR profile folder
+      # (open Firefox > about:support > "Profile Folder"). It is read-only, but the whole profile becomes visible to the container.
+      # - C:/Users/YOURNAME/AppData/Roaming/Mozilla/Firefox/Profiles/xxxx.default-release:/home/app/.mozilla/firefox/profile:ro
+    user: "10001:10001"        # not root
+    read_only: true            # program files cannot be changed even if the app is hacked
+    tmpfs:
+      - /tmp:size=512m,noexec,nosuid,nodev
+    cap_drop: [ALL]            # no special Linux powers
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+volumes:
+  ytcache:

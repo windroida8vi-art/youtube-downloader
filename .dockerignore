@@ -1,0 +1,7 @@
+data
+private
+ffmpeg_bin
+__pycache__
+*.pyc
+*.bat
+.git
